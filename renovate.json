@@ -1,0 +1,51 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Renovate on GitHub updates the ZMK release of every keyboard branch: the ref of the reusable build workflow and the zmk revision of config/west.yml, in one PR."
+  ],
+  "extends": [
+    "config:recommended",
+    ":semanticCommitTypeAll(chore)"
+  ],
+  "timezone": "Europe/Istanbul",
+  "schedule": [
+    "every weekend"
+  ],
+  "prConcurrentLimit": 5,
+  "semanticCommits": "enabled",
+  "baseBranchPatterns": [
+    "mriya46-mx",
+    "mriya46-choc"
+  ],
+  "enabledManagers": [
+    "github-actions",
+    "custom.regex"
+  ],
+  "branchPrefix": "renovate/",
+  "labels": [
+    "dependencies"
+  ],
+  "packageRules": [
+    {
+      "description": "the build workflow ref and the west.yml revision of ZMK move together",
+      "matchPackageNames": [
+        "zmkfirmware/zmk"
+      ],
+      "groupName": "zmk"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "zmk revision of the west manifest",
+      "managerFilePatterns": [
+        "/^config/west\\.yml$/"
+      ],
+      "matchStrings": [
+        "revision: (?<currentValue>\\S+)\\s+# zmk-revision"
+      ],
+      "depNameTemplate": "zmkfirmware/zmk",
+      "datasourceTemplate": "github-tags"
+    }
+  ]
+}
