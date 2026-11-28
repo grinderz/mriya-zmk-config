@@ -1,7 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
-    "Renovate on GitHub updates the ZMK release of every keyboard branch: the ref of the reusable build workflow and the zmk revision of config/west.yml, in one PR."
+    "Renovate on GitHub updates the ZMK release of every keyboard branch: the ref of the reusable build workflow and the zmk revision of config/west.yml, in one PR.",
+    "The repository is a fork: Renovate skips forks unless forkProcessing is enabled."
   ],
   "extends": [
     "config:recommended",
@@ -13,6 +14,7 @@
   ],
   "prConcurrentLimit": 5,
   "semanticCommits": "enabled",
+  "forkProcessing": "enabled",
   "baseBranchPatterns": [
     "mriya46-mx",
     "mriya46-choc"
