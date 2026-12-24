@@ -36,9 +36,8 @@
 		>;
 	};
 
-	kscan0: kscan {
+	kscan0: KSCAN {
 		compatible = "zmk,kscan-gpio-matrix";
-		label = "KSCAN";
 
 		wakeup-source;
 
@@ -60,9 +59,8 @@
 		};
 	};
 
-	vbatt: vbatt {
+	vbatt: VBATT {
 		compatible = "zmk,battery-voltage-divider";
-		label = "VBATT";
 		io-channels = <&adc 0>;
 		output-ohms = <2000000>;
 		full-ohms = <(2000000 + 806000)>;
@@ -89,10 +87,6 @@
 
 zephyr_udc0: &usbd {
     status = "okay";
-    cdc_acm_uart: cdc_acm_uart {
-        compatible = "zephyr,cdc-acm-uart";
-        label = "CDC_ACM_0";
-    };
 };
 
 &flash0 {

@@ -8,15 +8,21 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 
+// The studio-rpc-usb-uart snippet defines this flag before Kconfig runs.
+// Keep the binding editable and block the Number layer on non-Studio builds.
+#ifndef ZMK_BEHAVIORS_KEEP_ALL
+#define studio_unlock none
+#endif
+
 #define DEF 0
 #define LWR 1
 #define RSE 2
 #define ADJ 3
 
-&lt { quick_tap_ms = <200>; };
+&lt { quick-tap-ms = <200>; };
 
 &mt {
-    quick_tap_ms = <200>;
+    quick-tap-ms = <200>;
     tapping-term-ms = <200>;
     require-prior-idle-ms = <125>;
     flavor = "tap-preferred";
@@ -24,9 +30,8 @@
 
 / {
     behaviors {
-        hmr_sk: hmr_sk {
+        hmr_sk: HMR_SK {
             compatible = "zmk,behavior-sticky-key";
-            label = "HMR_SK";
             bindings = <&kp>;
             #binding-cells = <1>;
             ignore-modifiers;

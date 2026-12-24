@@ -7,4 +7,4 @@
  * directory; this HWMv2 copy just includes it.
  */
 
-#include "../../../config/boards/arm/mriya/mriya-layouts.dtsi"
+#include "../../../boards/arm/mriya/mriya-layouts.dtsi"

@@ -4,7 +4,8 @@ ZMK firmware configuration for the Mriya46 split keyboard (Choc switches,
 nRF52840).
 
 - ZMK is pinned to a stable release in `config/west.yml` (`# zmk-revision` marker).
-- `config/boards/arm/mriya` — legacy board definition for ZMK v0.x (Zephyr 3.5).
+- `zephyr/module.yml` — registers the keyboard as a ZMK module.
+- `boards/arm/mriya` — legacy board definition for ZMK v0.x (Zephyr 3.5).
 - `hwmv2/boards/mriya` — HWMv2 board definition for ZMK main (Zephyr 4.x).
 - `config/mriya.keymap` — the keymap; `config/mriya.json` — layout for
   [keymap-editor](https://nickcoutsos.github.io/keymap-editor/).

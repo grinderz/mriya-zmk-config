@@ -1,0 +1,4 @@
+name: mriya46-choc
+build:
+  settings:
+    board_root: .
