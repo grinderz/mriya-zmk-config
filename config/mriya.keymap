@@ -19,10 +19,10 @@
 #define RSE 2
 #define ADJ 3
 
-&lt { quick_tap_ms = <200>; };
+&lt { quick-tap-ms = <200>; };
 
 &mt {
-    quick_tap_ms = <200>;
+    quick-tap-ms = <200>;
     tapping-term-ms = <200>;
     require-prior-idle-ms = <125>;
     flavor = "tap-preferred";
@@ -30,9 +30,8 @@
 
 / {
     behaviors {
-        hmr_sk: hmr_sk {
+        hmr_sk: HMR_SK {
             compatible = "zmk,behavior-sticky-key";
-            label = "HMR_SK";
             bindings = <&kp>;
             #binding-cells = <1>;
             ignore-modifiers;
